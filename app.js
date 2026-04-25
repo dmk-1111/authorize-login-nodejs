@@ -1,9 +1,12 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const Router = require('./routes/authRoute');
+const db = require('./db/db');
 const app = express();
 const cookieParser = require('cookie-parser');
 const { requireAuth, checkUser } = require('./middleware/preventUserAccess');
+
+// Connection database
+db(app);
 
 // middleware
 app.use(express.static('public'));
@@ -12,17 +15,6 @@ app.use(express.static('public'));
 app.set('view engine', 'ejs');
 app.use(express.json());
 app.use(cookieParser());
-
-// database connection
-const dbURI = 'mongodb+srv://user_0002:user12345@dmkcluster.k60wxg4.mongodb.net/dmk-db?appName=DmkCluster';
-mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true, useCreateIndex:true })
-  .then((result) => app.listen(3000, (err) => {
-    if(err){
-      console.log('Error connection : ' + err);
-    }
-    console.log('Success connection db...');
-  }))
-  .catch((err) => console.log(err));
 
 // routes
 app.get('*',checkUser);

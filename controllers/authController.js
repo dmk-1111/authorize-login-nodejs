@@ -22,7 +22,7 @@ const handle_error = (err) => {
 
     if(err.message.includes("User validation failed")){
         for(const properties of Object.values(err.errors)){
-            errors[properties.path] = properties.message;
+            errors[properties.path] = properties.message; // path = email or password, message = error message of model user
         }
     }
     if(arrMessage.includes(err.message)){
